@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720">
+  <rect width="720" height="720" rx="142" fill="#102d46"/>
+  <g fill="#f4fbff" transform="translate(-74 -40)">
+    <path d="M140 272C442 272 395 71 727 155V209C435 110 490 332 207 332H140Z"/>
+    <path d="M140 413H268Q335 413 389 369L489 278 562 412 510 470H140Z
+             M611 413H727V470H560Z
+             M140 509H471L408 578H140Z M515 509H727V578H452Z
+             M140 627H359L319 668H140Z M403 627H727V668H363Z"/>
+  </g>
+</svg>

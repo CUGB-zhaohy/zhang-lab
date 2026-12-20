@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="We study terrestrial climate evolution and environmental variability in deep time. We use geological records and climate simulations to reconstruct paleotopography and paleoclimate, examine the climatic effects of topography and volcanism, and trace terrestrial ecosystem responses.">
+  <title>Zhang Lab | China University of Geosciences, Beijing</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="overview">
+  <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" id="site-brand" href="#overview" data-site-name>Zhang Lab</a>
+      <button type="button" id="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Main navigation" data-label="navigation">
+        <span aria-hidden="true"></span>
+      </button>
+      <nav id="main-nav" aria-label="Main navigation" data-label="navigation">
+        <a href="#overview" data-copy="overview">Home</a>
+        <a href="#projects" data-copy="projects">Research</a>
+        <a href="#team" data-copy="team">Team</a>
+        <a href="#publications" data-copy="publications">Publications</a>
+        <a href="#news" data-copy="news">News</a>
+        <a href="#contact" data-copy="contact">Contact</a>
+      </nav>
+      <div class="languages" role="group" aria-label="Language" data-label="language">
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-language="zh" lang="zh" aria-label="中文" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="home-page">
+      <section class="welcome wrap" aria-labelledby="site-title">
+        <p class="school" data-site-affiliation>China University of Geosciences, Beijing</p>
+        <h1 id="site-title"><span data-copy="welcome">Welcome to the</span> <em data-site-name>Zhang Lab</em></h1>
+        <p id="lab-intro">We study terrestrial climate evolution and environmental variability in deep time.</p>
+      </section>
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="panorama">
+          <img class="mountain-photo" fetchpriority="high" src="assets/overview/geology-hero.webp" alt="">
+          <div class="research-heading wrap">
+            <h2 id="projects-title" data-copy="ourResearch">Our research</h2>
+            <p id="research-intro"></p>
+          </div>
+        </div>
+        <div id="project-list" class="wrap"></div>
+      </section>
+    <section class="lab-stats" aria-labelledby="stats-title">
+      <h2 class="sr-only" id="stats-title" data-copy="statsTitle">Lab at a glance</h2>
+      <dl class="wrap stats-list">
+        <div><dt data-copy="statsTeam">Team members</dt><dd id="stats-team"></dd></div>
+        <div><dt data-copy="statsPapers">Publications listed</dt><dd id="stats-papers"></dd></div>
+        <div><dt id="stats-project-label">Research projects</dt><dd id="stats-projects"></dd></div>
+        <div id="stats-citation" hidden>
+          <dt><span data-copy="statsCitations">Citations</span><small id="stats-citation-source" hidden></small></dt>
+          <dd id="stats-citations"></dd>
+        </div>
+      </dl>
+    </section>
+
+      <section class="team-wall" aria-label="Lab Life" data-label="life" hidden>
+        <div class="team-wall-photos" aria-hidden="true">
+          <div class="team-wall-track"></div>
+        </div>
+        <a class="team-banner-link" href="#team" data-copy="meetTeam">Meet the team</a>
+      </section>
+    </div>
+
+    <section class="wrap section" id="team" hidden aria-labelledby="team-title">
+      <h2 id="team-title" data-copy="team">Team</h2>
+      <div id="team-groups"></div>
+      <section class="alumni" id="alumni" aria-labelledby="alumni-title" hidden>
+        <h3 id="alumni-title" data-copy="alumni">Alumni</h3>
+        <table class="alumni-table" aria-labelledby="alumni-title">
+          <thead>
+            <tr>
+              <th scope="col" data-copy="alumniName">Name</th>
+              <th scope="col" data-copy="alumniStage">Stage in the lab</th>
+              <th scope="col" data-copy="alumniYears">Years in the lab</th>
+              <th scope="col" data-copy="alumniAffiliation">Current affiliation</th>
+            </tr>
+          </thead>
+          <tbody id="alumni-list"></tbody>
+        </table>
+      </section>
+      <section class="lab-life" aria-labelledby="life-title">
+        <h3 id="life-title" data-copy="life">Lab Life</h3>
+        <div id="life-carousel" aria-labelledby="life-title"></div>
+      </section>
+    </section>
+
+    <section class="wrap section" id="publications" hidden aria-labelledby="publications-title">
+      <h2 id="publications-title" data-copy="publications">Publications</h2>
+      <section class="featured" aria-labelledby="featured-title">
+        <div class="feature-heading">
+          <h3 id="featured-title" data-copy="featured">Featured publications</h3>
+          <a href="#all-publications" data-copy="allPublications">All publications</a>
+        </div>
+        <div id="featured-carousel" aria-labelledby="featured-title"></div>
+      </section>
+      <section id="all-publications" class="bibliography" aria-labelledby="all-publications-title">
+        <h3 id="all-publications-title" data-copy="allPublications">All publications</h3>
+        <p class="section-note" id="author-legend"><strong data-copy="labAuthorLegend">Bold</strong><span data-copy="authorLegend"> indicates a lab member. * indicates a corresponding author.</span></p>
+        <div id="publication-years"></div>
+      </section>
+    </section>
+
+    <section class="band" id="news" hidden aria-labelledby="news-title">
+      <div class="wrap section">
+        <h2 id="news-title" data-copy="news">News</h2>
+        <div class="news-list" id="news-list"></div>
+        <div class="news-actions" id="news-actions" hidden>
+          <button id="news-toggle" type="button" aria-expanded="false" aria-controls="news-archive">Show more news</button>
+        </div>
+        <section id="news-archive" aria-labelledby="archive-title" hidden inert>
+          <div class="news-archive-content">
+            <h3 id="archive-title" tabindex="-1" data-copy="olderNews">Older news</h3>
+            <div class="news-list" id="archive-list"></div>
+            <nav class="archive-pagination" id="archive-pagination" aria-label="News pages" data-label="archivePagination">
+              <button id="archive-prev" type="button" data-copy="archivePrevious">Previous page</button>
+              <span id="archive-status" role="status"></span>
+              <button id="archive-next" type="button" data-copy="archiveNext">Next page</button>
+            </nav>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="band contact" id="contact" hidden aria-labelledby="contact-title">
+      <div class="wrap section">
+        <h2 id="contact-title" data-copy="contact">Contact</h2>
+        <p class="section-note" data-copy="contactNote">For research collaboration and general enquiries.</p>
+        <dl class="contact-grid">
+          <div><dt data-copy="email">Email</dt><dd id="contact-email"></dd></div>
+          <div><dt data-copy="address">Address</dt><dd id="contact-address"></dd></div>
+          <div><dt data-copy="office">Office</dt><dd id="contact-office"></dd></div>
+        </dl>
+        <section id="join-us" class="join-us" aria-labelledby="join-us-title" hidden>
+          <h3 id="join-us-title" data-copy="joinUs">Join Us</h3>
+          <ul id="join-us-options" class="join-us-options" role="list" hidden></ul>
+          <div class="join-us-contact">
+            <p id="join-us-intro" hidden></p>
+            <a id="join-us-email" class="join-us-email" hidden>
+              <span data-copy="joinUsEmail">Email the lab</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a id="footer-brand" href="#overview" data-site-name>Zhang Lab</a>
+      <div class="footer-info">
+        <a class="footer-affiliation" href="https://www.cugb.edu.cn/" data-site-affiliation>China University of Geosciences, Beijing</a>
+        <div class="footer-meta">
+          <span id="footer-credit">© Zhang Lab</span><span id="update-note" hidden><span aria-hidden="true"> · </span><span data-copy="lastUpdated">Last updated</span> <time id="last-updated"></time></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <dialog class="site-dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="detail-shell">
+      <button class="detail-close" type="button" data-copy="close">Close</button>
+      <div id="detail-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>
