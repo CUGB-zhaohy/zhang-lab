@@ -1,8 +1,8 @@
 // Generated from 02-content.
 const labContent = {
   "siteName": {
-    "en": "Zhang Lab",
-    "zh": "Zhang Lab"
+    "en": "PaleoTopo Lab",
+    "zh": "PaleoTopo Lab"
   },
   "affiliation": {
     "en": "China University of Geosciences, Beijing",
@@ -16,8 +16,59 @@ const labContent = {
     "en": "",
     "zh": ""
   },
-  "logo": "assets/overview/zhang-lab-b2-white.png",
-  "navLogo": "assets/overview/zhang-lab-b2-navy.png",
+  "resources": [
+    {
+      "category": "tools",
+      "preview": true,
+      "title": {"en": "Deep-Time Rates of Change", "zh": "深时变化速率分析"},
+      "description": {
+        "en": "Compare rates of environmental change across timescales in geological time series.",
+        "zh": "面向地质时间序列，比较不同时间尺度下的环境变化速率。"
+      },
+      "image": "assets/publications/wen-2023-miocene-cooling.jpg",
+      "imageAlt": {"en": "Time series of Late Miocene climate records", "zh": "晚中新世气候记录的时间序列"},
+      "url": "#news",
+      "linkLabel": "resourceNews"
+    },
+    {
+      "category": "tools",
+      "preview": true,
+      "title": {"en": "Paleotopography and Climate Model Comparison", "zh": "古地形与气候模拟对比"},
+      "description": {
+        "en": "Compare simulated temperature and rainfall under different mountain configurations in East Asia.",
+        "zh": "对比不同山脉地形情景下的东亚气温和降水模拟结果。"
+      },
+      "image": "assets/projects/late-cretaceous-east-asia-rainfall.jpg",
+      "imageAlt": {"en": "Maps of simulated Late Cretaceous rainfall", "zh": "晚白垩世降水模拟分布图"},
+      "url": "https://doi.org/10.1029/2024GL114228",
+      "linkLabel": "resourcePaper"
+    },
+    {
+      "category": "databases",
+      "title": {"en": "Calcareous Nannofossil Knowledge Graph", "zh": "钙质超微化石知识图谱"},
+      "description": {
+        "en": "Explore fossil species, biostratigraphic zones and ocean drilling records. The repository provides CSV datasets and RDF files.",
+        "zh": "汇集钙质超微化石物种、生物地层带与大洋钻探记录，提供 CSV 数据和 RDF 知识图谱文件。"
+      },
+      "image": "assets/resources/nannofossil-knowledge-graph.webp",
+      "imageAlt": {"en": "Diagram of fossil species, biozones and drilling records", "zh": "化石物种、生物带和钻探记录关系示意图"},
+      "url": "https://github.com/CUGB-zhaohy/Calcareous-Nannofossils-KG",
+      "linkLabel": "resourceData"
+    },
+    {
+      "category": "databases",
+      "preview": true,
+      "title": {"en": "Deep-Time Paleoclimate Records", "zh": "深时古气候记录数据库"},
+      "description": {
+        "en": "Organize paleoclimate proxy records by site, geologic age and proxy type for regional and global comparisons.",
+        "zh": "按站点、地质时代和代用指标类型整理古气候记录，便于开展区域和全球尺度的对比。"
+      },
+      "image": "assets/projects/deep-time-temperature-record-sites.jpg",
+      "imageAlt": {"en": "Map of marine and terrestrial paleotemperature sites", "zh": "海洋和陆地古温度记录站点分布图"},
+      "url": "#projects",
+      "linkLabel": "resourceResearch"
+    }
+  ],
   "news": [
     {
       "title": {

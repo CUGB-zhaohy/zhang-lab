@@ -1,6 +1,5 @@
 const translations = {
   en: {
-    title: "Zhang Lab | China University of Geosciences, Beijing",
     skip: "Skip to content", navigation: "Main navigation", language: "Language", chineseLanguage: "Chinese",
     welcome: "Welcome to the", ourResearch: "Our research",
     overview: "Home", news: "News", team: "Team", projects: "Research",
@@ -23,7 +22,9 @@ const translations = {
     alumniName: "Name", alumniStage: "Stage in the lab", alumniYears: "Years in the lab", alumniAffiliation: "Current affiliation",
     alumniStages: { phd: "PhD", masters: "Master’s", undergraduates: "Undergraduate" },
     publications: "Publications", contact: "Contact",
-    logo: "Logo placeholder", logoAlt: "Zhang Lab logo", affiliation: "China University of Geosciences, Beijing",
+    resources: "Resources", resourcesIntro: "Computational tools and data resources for deep-time geoscience.",
+    resourceTools: "Computational tools", resourceDatabases: "Research databases", resourcePreview: "Example",
+    resourceNews: "View related news", resourcePaper: "Read the paper", resourceData: "View data and code", resourceResearch: "Explore the research",
     meetTeam: "Meet the team",
     leader: "Principal investigator", collaborators: "Collaborating researchers", phd: "PhD students",
     masters: "Master’s students", undergraduates: "Undergraduate students",
@@ -40,7 +41,6 @@ const translations = {
     position: (current, total) => current + " of " + total
   },
   zh: {
-    title: "Zhang Lab | 中国地质大学（北京）",
     skip: "跳到正文", navigation: "主导航", language: "语言", chineseLanguage: "中文",
     welcome: "欢迎来到", ourResearch: "研究方向",
     overview: "首页", news: "团队动态", team: "团队成员", projects: "研究方向",
@@ -63,7 +63,9 @@ const translations = {
     alumniName: "姓名", alumniStage: "在组阶段", alumniYears: "在组时间", alumniAffiliation: "现单位",
     alumniStages: { phd: "博士", masters: "硕士", undergraduates: "本科" },
     publications: "发表文章", contact: "联系我们",
-    logo: "团队 Logo 占位", logoAlt: "Zhang Lab 团队标识", affiliation: "中国地质大学（北京）",
+    resources: "科研资源", resourcesIntro: "面向深时地球科学研究的计算工具与数据资源。",
+    resourceTools: "计算工具", resourceDatabases: "研究数据库", resourcePreview: "展示示例",
+    resourceNews: "查看相关动态", resourcePaper: "阅读相关论文", resourceData: "查看数据和代码", resourceResearch: "查看相关研究",
     meetTeam: "认识团队成员",
     leader: "课题组负责人", collaborators: "合作研究人员", phd: "博士生", masters: "硕士生",
     undergraduates: "本科生",
@@ -541,6 +543,27 @@ function renderPublications(copy) {
   }));
 }
 
+function renderResources(copy) {
+  const lists = { tools: get("resource-tools"), databases: get("resource-databases") };
+  for (const list of Object.values(lists)) list.replaceChildren();
+  for (const item of labContent.resources) {
+    const card = element("li", "resource-card");
+    const visual = imageSlot(item.image, "resource-image", "", localized(item.imageAlt));
+    const body = element("div", "resource-body");
+    if (item.preview) body.append(element("p", "resource-status", copy.resourcePreview));
+    body.append(element("h4", "", localized(item.title)),
+      element("p", "resource-description", localized(item.description)));
+    const link = element("a", "resource-link", copy[item.linkLabel]);
+    link.href = item.url;
+    const icon = element("span", "resource-arrow", item.url.startsWith("#") ? "→" : "↗");
+    icon.setAttribute("aria-hidden", "true");
+    link.append(icon);
+    body.append(link);
+    card.append(visual, body);
+    lists[item.category].append(card);
+  }
+}
+
 function renderContact(copy) {
   const { email, exampleEmail, address, office, joinUs } = labContent.contact;
   const emailField = get("contact-email");
@@ -618,15 +641,6 @@ function render(nextLanguage) {
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.setAttribute("aria-pressed", button.dataset.language === language);
   });
-  for (const [id, source, className] of [
-    ["site-brand", labContent.navLogo, "brand-wordmark"],
-    ["footer-brand", labContent.navLogo, "brand-wordmark"]
-  ]) {
-    if (!source) continue;
-    const logo = imageSlot(source, className, "", siteName);
-    logo.loading = "eager";
-    get(id).replaceChildren(logo);
-  }
   const intro = localized(labContent.intro);
   const firstSentence = intro.search(/[。.!?]/) + 1 || intro.length;
   get("lab-intro").textContent = intro.slice(0, firstSentence);
@@ -638,6 +652,7 @@ function render(nextLanguage) {
   renderLife(labContent.life);
   renderProjects(copy);
   renderPublications(copy);
+  renderResources(copy);
   renderContact(copy);
 }
 
@@ -762,9 +777,9 @@ function dismissMenu(event) {
 }
 document.addEventListener("pointerdown", dismissMenu);
 document.addEventListener("focusin", dismissMenu);
-matchMedia("(max-width: 58rem)").addEventListener("change", () => setMenu(false));
+matchMedia("(max-width: 62rem)").addEventListener("change", () => setMenu(false));
 
-const pages = ["team", "publications", "news", "contact"];
+const pages = ["team", "publications", "resources", "news", "contact"];
 let previousPage;
 let pageEntrance;
 function markCurrent(name) {

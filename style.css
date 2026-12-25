@@ -41,8 +41,10 @@ h5 { font-size: 1.125rem; font-weight: 500; line-height: 1.42; }
 .skip-link:focus { background: white; position: fixed; z-index: 5; padding: 1rem; }
 .site-header { position: sticky; top: 0; z-index: 4; background: white; }
 .bar { display: flex; align-items: center; height: var(--head); gap: clamp(2rem, 4.4vw, 5rem); }
-.brand { margin-right: auto; }
-.brand-wordmark { width: clamp(10.8rem, 13.6vw, 14rem); margin-left: -.7rem; }
+.brand { display: inline-flex; align-items: center; gap: .62rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.brand img { width: clamp(2rem, 2.8vw, 2.5rem); height: auto; }
+.brand span { font-size: clamp(1.04rem, 1.54vw, 1.45rem); font-weight: 700; letter-spacing: -.025em; }
+.bar .brand { margin-right: auto; }
 #main-nav, .languages { display: flex; align-items: center; }
 #main-nav { gap: clamp(1.3rem, 2.45vw, 2.85rem); }
 #main-nav a { text-decoration: none; position: relative; font-size: 1rem; font-weight: 500; padding-block: .5rem; }
@@ -57,7 +59,7 @@ h5 { font-size: 1.125rem; font-weight: 500; line-height: 1.42; }
 
 .welcome { text-align: center; padding-block: clamp(3.3rem, 5.1vw, 6.8rem) clamp(3.6rem, 5.7vw, 7rem); }
 .school { color: var(--accent); font-size: clamp(.79rem, 1vw, .95rem); text-transform: uppercase; font-weight: 600; letter-spacing: .155em; line-height: 1.5; }
-.welcome h1 { font-size: clamp(3.6rem, 6.9vw, 8.3rem); letter-spacing: -.055em; line-height: 1.08; margin: .31em auto .17em; }
+.welcome h1 { font-size: clamp(3.25rem, 5.9vw, 7.6rem); letter-spacing: -.055em; line-height: 1.08; margin: .31em auto .17em; }
 .welcome h1 em { font-family: var(--serif); font-weight: 400; color: var(--accent); white-space: nowrap; }
 #lab-intro { margin-inline: auto; max-width: 43em; font-size: clamp(1.2rem, 1.54vw, 1.65rem); line-height: 1.55; text-wrap: balance; color: #384859; }
 :lang(zh) .school { font-size: 1rem; }
@@ -305,6 +307,37 @@ body:has(.site-dialog[open]) { overflow: hidden; }
 .detail-body p { margin-top: 1rem; }
 .event-meta, .news-photo-count { color: var(--muted); font-size: .95rem; }
 
+.resources-intro {
+  margin-block: 1rem clamp(2.5rem, 4.5vw, 4.5rem);
+  color: var(--muted);
+  max-width: 36rem;
+  font-size: clamp(1.05rem, 1.55vw, 1.35rem);
+}
+.resource-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4.5vw, 5rem); }
+.resource-group { padding-top: 1.45rem; border-top: 1px solid var(--line); }
+.resource-list { display: grid; gap: 2rem; margin-top: 1.5rem; }
+.resource-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  overflow: hidden;
+  transition: border-color .22s, box-shadow .22s, transform .22s;
+}
+.resource-card:hover, .resource-card:focus-within {
+  border-color: #b8c6d5;
+  box-shadow: 0 9px 28px #173b6411;
+  transform: translateY(-3px);
+}
+.resource-image { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; background: #f2f5f8; padding: .45rem; }
+.resource-body { padding: clamp(1.1rem, 2vw, 1.75rem); }
+.resource-body h4 { text-wrap: pretty; font-size: clamp(1.55rem, 2vw, 2.1rem); }
+.resource-status { color: var(--accent); font-size: .76rem; font-weight: 600; letter-spacing: .04em; margin-bottom: .55rem; }
+.resource-description { color: var(--muted); margin-top: .7rem; }
+.resource-link { display: inline-flex; align-items: baseline; gap: .55rem; color: var(--accent); font-weight: 600; margin-top: 1rem; }
+.resource-arrow { display: inline-block; text-decoration: none; transition: transform .22s; }
+.resource-link:hover .resource-arrow { transform: translateX(3px); }
+
 .contact .section-note { margin-top: 1rem; font-size: 1.2rem; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.55fr 1fr; gap: 2.25rem; }
 .contact-grid dd { margin-top: .5rem; color: var(--muted); white-space: pre-line; }
@@ -324,7 +357,7 @@ body:has(.site-dialog[open]) { overflow: hidden; }
   .bar { gap: 1.6rem; }
   #main-nav { gap: 1.1rem; }
 }
-@media (max-width: 58rem) {
+@media (max-width: 62rem) {
   :root { --head: 4.8rem; }
   #menu-toggle { display: grid; place-content: center; order: 2; height: 2.75rem; width: 2.75rem; margin-right: -.65rem; }
   #menu-toggle span::before, #menu-toggle span::after { content:""; display: block; width: 1.45rem; height: 1.5px; background: currentColor; margin: .34rem auto; }
@@ -347,18 +380,19 @@ body:has(.site-dialog[open]) { overflow: hidden; }
 @media (max-width: 40rem) {
   :root { --head: 4.3rem; }
   .bar { gap: 1rem; }
-  .brand-wordmark { width: 9.5rem; margin-left: -.55rem; }
+  .brand { gap: .45rem; }
   .languages { gap: .45rem; font-size: .875rem; }
   .welcome { padding-block: 3rem 3.25rem; }
   .school { font-size: .73rem; letter-spacing: .1em; text-wrap: balance; }
   .welcome h1 { font-size: clamp(2.55rem, 11vw, 4.4rem); letter-spacing: -.045em; margin: .54em auto .42em; }
-  .welcome h1 em { display: block; font-size: 1.27em; }
+  .welcome h1 em { display: block; font-size: clamp(2.7rem, 11.2vw, 4.2rem); }
   :lang(zh) .welcome h1 { font-size: clamp(2.1rem, 9vw, 3.25rem); }
   #lab-intro { font-size: 1.12rem; }
   .panorama { min-height: 23rem; }
   .mountain-photo { object-position: 63% center; }
   .panorama::after { background: linear-gradient(100deg, #0a1c2cde, #0a1c2c90); }
   .news-list, .year-group, .join-us-options { grid-template-columns: 1fr; }
+  .resource-groups { grid-template-columns: 1fr; gap: 2.75rem; }
   .team-wall { --wall-height: clamp(11rem, 51vw, 14rem); }
   .team-banner-link { padding: .5rem 1.2rem; font-size: .87rem; }
   #life-carousel { width: 100%; }
