@@ -18,31 +18,21 @@ const labContent = {
   },
   "resources": [
     {
-      "title": {"en": "Deeptime RoC Analysis", "zh": "Deeptime RoC Analysis 深时变化速率分析软件"},
-      "description": {
-        "en": "Deeptime RoC Analysis estimates rates of change and within-bin variability in irregularly sampled paleoclimate and paleoenvironmental records. It corrects for timescale dependence and identifies phases supported across scales. The project includes Python source code and a Windows graphical application.",
-        "zh": "用于分析非等间隔采样的深时古气候和古环境序列。软件在多个时间尺度估算变化速率与窗口内离散度，校正指标对时间尺度的依赖，并识别跨尺度一致的变化阶段。项目提供 Python 源码和 Windows 图形界面。"
+      "title": {
+        "en": "Geologic Time Scale Knowledge Base",
+        "zh": "地质年代表知识库（GTSKB）"
       },
-      "image": "assets/resources/deeptime-roc-workflow-fig1.png",
+      "description": {
+        "en": "GTSKB brings together 105 global geologic time scale versions, 543 boundaries, and 15,464 age assignments. Search boundaries across versions, track changes in assigned ages, and explore multilingual charts and regional chronostratigraphy.",
+        "zh": "GTSKB 汇集 105 个全球地质年代表版本、543 条界线和 15,464 条年龄赋值，支持跨版本界线查询、界线年龄演变对比、多语言对照和区域年代地层浏览。"
+      },
+      "image": "assets/resources/gtskb-screenshot.png",
       "imageAlt": {
-        "en": "Figure 1 showing the four stages of the multi-timescale rate-of-change workflow",
-        "zh": "图 1 展示多时间尺度变化速率分析的四个步骤"
+        "en": "Homepage of the Geologic Time Scale Knowledge Base",
+        "zh": "地质年代表知识库首页截图"
       },
-      "imageDetail": true,
-      "url": "https://github.com/CUGB-zhaohy/Rates-of-Change-for-Deeptime",
-      "linkLabel": "resourceRepository",
-      "accessNote": "resourcePrivateRepository"
-    },
-    {
-      "title": {"en": "Calcareous Nannofossil Knowledge Graph", "zh": "钙质超微化石知识图谱"},
-      "description": {
-        "en": "Explore fossil species, biostratigraphic zones and ocean drilling records. The repository provides CSV datasets and RDF files.",
-        "zh": "汇集钙质超微化石物种、生物地层带与大洋钻探记录，提供 CSV 数据和 RDF 知识图谱文件。"
-      },
-      "image": "assets/resources/nannofossil-knowledge-graph.webp",
-      "imageAlt": {"en": "Diagram of fossil species, biozones and drilling records", "zh": "化石物种、生物带和钻探记录关系示意图"},
-      "url": "https://github.com/CUGB-zhaohy/Calcareous-Nannofossils-KG",
-      "linkLabel": "resourceData"
+      "url": "https://hongwei2021.github.io/",
+      "linkLabel": "resourceWebsite"
     },
     {
       "title": {
@@ -63,21 +53,21 @@ const labContent = {
       "linkLabel": "resourceWebsite"
     },
     {
-      "title": {
-        "en": "Geologic Time Scale Knowledge Base",
-        "zh": "地质年代表知识库（GTSKB）"
-      },
+      "title": {"en": "Deeptime RoC Analysis", "zh": "Deeptime RoC Analysis 深时变化速率分析软件"},
       "description": {
-        "en": "GTSKB brings together 105 global geologic time scale versions, 543 boundaries, and 15,464 age assignments. Search boundaries across versions, track changes in assigned ages, and explore multilingual charts and regional chronostratigraphy.",
-        "zh": "GTSKB 汇集 105 个全球地质年代表版本、543 条界线和 15,464 条年龄赋值，支持跨版本界线查询、界线年龄演变对比、多语言对照和区域年代地层浏览。"
+        "en": "Deeptime RoC Analysis estimates rates of change and within-bin variability in irregularly sampled paleoclimate and paleoenvironmental records. It corrects for timescale dependence and identifies phases supported across scales. The project includes Python source code and a Windows graphical application.",
+        "zh": "用于分析非等间隔采样的深时古气候和古环境序列。软件在多个时间尺度估算变化速率与窗口内离散度，校正指标对时间尺度的依赖，并识别跨尺度一致的变化阶段。项目提供 Python 源码和 Windows 图形界面。"
       },
-      "image": "assets/resources/gtskb-screenshot.png",
+      "image": "assets/resources/deeptime-roc-workflow-fig1.png",
       "imageAlt": {
-        "en": "Homepage of the Geologic Time Scale Knowledge Base",
-        "zh": "地质年代表知识库首页截图"
+        "en": "Figure 1 showing the four stages of the multi-timescale rate-of-change workflow",
+        "zh": "图 1 展示多时间尺度变化速率分析的四个步骤"
       },
-      "url": "https://hongwei2021.github.io/",
-      "linkLabel": "resourceWebsite"
+      "imageDetail": true,
+      "imageProminent": true,
+      "url": "https://github.com/CUGB-zhaohy/Rates-of-Change-for-Deeptime",
+      "linkLabel": "resourceRepository",
+      "accessNote": "resourcePrivateRepository"
     }
   ],
   "news": [

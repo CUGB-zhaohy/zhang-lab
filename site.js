@@ -23,7 +23,7 @@ const translations = {
     alumniStages: { phd: "PhD", masters: "Master’s", undergraduates: "Undergraduate" },
     publications: "Publications", contact: "Contact",
     resources: "Resources", resourcesIntro: "Software, datasets and knowledge bases for deep-time geoscience.",
-    resourceData: "View data and code", resourceWebsite: "Visit database", resourceRepository: "View on GitHub",
+    resourceWebsite: "Visit database", resourceRepository: "View on GitHub",
     resourcePrivateRepository: "GitHub repository access is required.",
     meetTeam: "Meet the team",
     leader: "Principal investigator", collaborators: "Collaborating researchers", phd: "PhD students",
@@ -64,7 +64,7 @@ const translations = {
     alumniStages: { phd: "博士", masters: "硕士", undergraduates: "本科" },
     publications: "发表文章", contact: "联系我们",
     resources: "科研资源", resourcesIntro: "面向深时地球科学研究的软件、数据集和知识库。",
-    resourceData: "查看数据和代码", resourceWebsite: "访问数据库", resourceRepository: "查看 GitHub 仓库",
+    resourceWebsite: "访问数据库", resourceRepository: "查看 GitHub 仓库",
     resourcePrivateRepository: "访问需要 GitHub 仓库权限。",
     meetTeam: "认识团队成员",
     leader: "课题组负责人", collaborators: "合作研究人员", phd: "博士生", masters: "硕士生",
@@ -551,6 +551,7 @@ function renderResources(copy) {
       ? linkedFigureImage(item.image, "resource-image", "", imageAlt, copy.openFullImage)
       : imageSlot(item.image, "resource-image", "", imageAlt);
     const media = element("div", "resource-media");
+    if (item.imageProminent) media.classList.add("resource-media-prominent");
     media.append(visual);
     const body = element("div", "resource-body");
     body.append(element("h3", "", localized(item.title)),
