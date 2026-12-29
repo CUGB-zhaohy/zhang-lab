@@ -57,16 +57,22 @@ const labContent = {
     },
     {
       "category": "databases",
-      "preview": true,
-      "title": {"en": "Deep-Time Paleoclimate Records", "zh": "深时古气候记录数据库"},
-      "description": {
-        "en": "Organize paleoclimate proxy records by site, geologic age and proxy type for regional and global comparisons.",
-        "zh": "按站点、地质时代和代用指标类型整理古气候记录，便于开展区域和全球尺度的对比。"
+      "title": {
+        "en": "TerraClump Database of Terrestrial Carbonate Clumped-Isotope Paleotemperature Records",
+        "zh": "TerraClump 陆地碳酸盐团簇同位素古温度数据库"
       },
-      "image": "assets/projects/deep-time-temperature-record-sites.jpg",
-      "imageAlt": {"en": "Map of marine and terrestrial paleotemperature sites", "zh": "海洋和陆地古温度记录站点分布图"},
-      "url": "#projects",
-      "linkLabel": "resourceResearch"
+      "description": {
+        "en": "TerraClump compiles terrestrial carbonate clumped-isotope (Δ₄₇) paleotemperature data from 101 published studies worldwide. It includes 1,966 sample records and 5,514 replicate measurements, primarily spanning the Jurassic to the Quaternary. Search, visualize and download the data online.",
+        "zh": "TerraClump 是面向深时陆地古气候研究的碳酸盐团簇同位素（Δ₄₇）古温度数据库，收录全球 101 篇已发表文献中的 1,966 条样本记录和 5,514 条重复测量记录，主要涵盖侏罗纪至第四纪。数据库提供在线检索、可视化和下载。"
+      },
+      "image": "assets/resources/terraclump-record-distribution.png",
+      "imageAlt": {
+        "en": "Age distributions and record counts for five TerraClump sample types",
+        "zh": "TerraClump 五类样品记录的年代分布和数量"
+      },
+      "imageDetail": true,
+      "url": "https://terraclump.org/",
+      "linkLabel": "resourceWebsite"
     }
   ],
   "news": [

@@ -24,7 +24,7 @@ const translations = {
     publications: "Publications", contact: "Contact",
     resources: "Resources", resourcesIntro: "Computational tools and data resources for deep-time geoscience.",
     resourceTools: "Computational tools", resourceDatabases: "Research databases", resourcePreview: "Example",
-    resourceNews: "View related news", resourcePaper: "Read the paper", resourceData: "View data and code", resourceResearch: "Explore the research",
+    resourceNews: "View related news", resourcePaper: "Read the paper", resourceData: "View data and code", resourceWebsite: "Visit database",
     meetTeam: "Meet the team",
     leader: "Principal investigator", collaborators: "Collaborating researchers", phd: "PhD students",
     masters: "Master’s students", undergraduates: "Undergraduate students",
@@ -65,7 +65,7 @@ const translations = {
     publications: "发表文章", contact: "联系我们",
     resources: "科研资源", resourcesIntro: "面向深时地球科学研究的计算工具与数据资源。",
     resourceTools: "计算工具", resourceDatabases: "研究数据库", resourcePreview: "展示示例",
-    resourceNews: "查看相关动态", resourcePaper: "阅读相关论文", resourceData: "查看数据和代码", resourceResearch: "查看相关研究",
+    resourceNews: "查看相关动态", resourcePaper: "阅读相关论文", resourceData: "查看数据和代码", resourceWebsite: "访问数据库",
     meetTeam: "认识团队成员",
     leader: "课题组负责人", collaborators: "合作研究人员", phd: "博士生", masters: "硕士生",
     undergraduates: "本科生",
@@ -548,7 +548,10 @@ function renderResources(copy) {
   for (const list of Object.values(lists)) list.replaceChildren();
   for (const item of labContent.resources) {
     const card = element("li", "resource-card");
-    const visual = imageSlot(item.image, "resource-image", "", localized(item.imageAlt));
+    const imageAlt = localized(item.imageAlt);
+    const visual = item.imageDetail
+      ? linkedFigureImage(item.image, "resource-image", "", imageAlt, copy.openFullImage)
+      : imageSlot(item.image, "resource-image", "", imageAlt);
     const body = element("div", "resource-body");
     if (item.preview) body.append(element("p", "resource-status", copy.resourcePreview));
     body.append(element("h4", "", localized(item.title)),
