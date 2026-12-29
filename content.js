@@ -73,6 +73,24 @@ const labContent = {
       "imageDetail": true,
       "url": "https://terraclump.org/",
       "linkLabel": "resourceWebsite"
+    },
+    {
+      "category": "databases",
+      "title": {
+        "en": "Geologic Time Scale Knowledge Base",
+        "zh": "地质年代表知识库（GTSKB）"
+      },
+      "description": {
+        "en": "GTSKB brings together 105 global geologic time scale versions, 543 boundaries, and 15,464 age assignments. Search boundaries across versions, track changes in assigned ages, and explore multilingual charts and regional chronostratigraphy.",
+        "zh": "GTSKB 汇集 105 个全球地质年代表版本、543 条界线和 15,464 条年龄赋值，支持跨版本界线查询、界线年龄演变对比、多语言对照和区域年代地层浏览。"
+      },
+      "image": "assets/resources/gtskb-screenshot.png",
+      "imageAlt": {
+        "en": "Homepage of the Geologic Time Scale Knowledge Base",
+        "zh": "地质年代表知识库首页截图"
+      },
+      "url": "https://hongwei2021.github.io/",
+      "linkLabel": "resourceWebsite"
     }
   ],
   "news": [
