@@ -18,33 +18,22 @@ const labContent = {
   },
   "resources": [
     {
-      "category": "tools",
-      "preview": true,
-      "title": {"en": "Deep-Time Rates of Change", "zh": "深时变化速率分析"},
+      "title": {"en": "Deeptime RoC Analysis", "zh": "Deeptime RoC Analysis 深时变化速率分析软件"},
       "description": {
-        "en": "Compare rates of environmental change across timescales in geological time series.",
-        "zh": "面向地质时间序列，比较不同时间尺度下的环境变化速率。"
+        "en": "Deeptime RoC Analysis estimates rates of change and within-bin variability in irregularly sampled paleoclimate and paleoenvironmental records. It corrects for timescale dependence and identifies phases supported across scales. The project includes Python source code and a Windows graphical application.",
+        "zh": "用于分析非等间隔采样的深时古气候和古环境序列。软件在多个时间尺度估算变化速率与窗口内离散度，校正指标对时间尺度的依赖，并识别跨尺度一致的变化阶段。项目提供 Python 源码和 Windows 图形界面。"
       },
-      "image": "assets/publications/wen-2023-miocene-cooling.jpg",
-      "imageAlt": {"en": "Time series of Late Miocene climate records", "zh": "晚中新世气候记录的时间序列"},
-      "url": "#news",
-      "linkLabel": "resourceNews"
+      "image": "assets/resources/deeptime-roc-workflow-fig1.png",
+      "imageAlt": {
+        "en": "Figure 1 showing the four stages of the multi-timescale rate-of-change workflow",
+        "zh": "图 1 展示多时间尺度变化速率分析的四个步骤"
+      },
+      "imageDetail": true,
+      "url": "https://github.com/CUGB-zhaohy/Rates-of-Change-for-Deeptime",
+      "linkLabel": "resourceRepository",
+      "accessNote": "resourcePrivateRepository"
     },
     {
-      "category": "tools",
-      "preview": true,
-      "title": {"en": "Paleotopography and Climate Model Comparison", "zh": "古地形与气候模拟对比"},
-      "description": {
-        "en": "Compare simulated temperature and rainfall under different mountain configurations in East Asia.",
-        "zh": "对比不同山脉地形情景下的东亚气温和降水模拟结果。"
-      },
-      "image": "assets/projects/late-cretaceous-east-asia-rainfall.jpg",
-      "imageAlt": {"en": "Maps of simulated Late Cretaceous rainfall", "zh": "晚白垩世降水模拟分布图"},
-      "url": "https://doi.org/10.1029/2024GL114228",
-      "linkLabel": "resourcePaper"
-    },
-    {
-      "category": "databases",
       "title": {"en": "Calcareous Nannofossil Knowledge Graph", "zh": "钙质超微化石知识图谱"},
       "description": {
         "en": "Explore fossil species, biostratigraphic zones and ocean drilling records. The repository provides CSV datasets and RDF files.",
@@ -56,7 +45,6 @@ const labContent = {
       "linkLabel": "resourceData"
     },
     {
-      "category": "databases",
       "title": {
         "en": "TerraClump Database of Terrestrial Carbonate Clumped-Isotope Paleotemperature Records",
         "zh": "TerraClump 陆地碳酸盐团簇同位素古温度数据库"
@@ -75,7 +63,6 @@ const labContent = {
       "linkLabel": "resourceWebsite"
     },
     {
-      "category": "databases",
       "title": {
         "en": "Geologic Time Scale Knowledge Base",
         "zh": "地质年代表知识库（GTSKB）"

@@ -22,9 +22,9 @@ const translations = {
     alumniName: "Name", alumniStage: "Stage in the lab", alumniYears: "Years in the lab", alumniAffiliation: "Current affiliation",
     alumniStages: { phd: "PhD", masters: "Master’s", undergraduates: "Undergraduate" },
     publications: "Publications", contact: "Contact",
-    resources: "Resources", resourcesIntro: "Computational tools and data resources for deep-time geoscience.",
-    resourceTools: "Computational tools", resourceDatabases: "Research databases", resourcePreview: "Example",
-    resourceNews: "View related news", resourcePaper: "Read the paper", resourceData: "View data and code", resourceWebsite: "Visit database",
+    resources: "Resources", resourcesIntro: "Software, datasets and knowledge bases for deep-time geoscience.",
+    resourceData: "View data and code", resourceWebsite: "Visit database", resourceRepository: "View on GitHub",
+    resourcePrivateRepository: "GitHub repository access is required.",
     meetTeam: "Meet the team",
     leader: "Principal investigator", collaborators: "Collaborating researchers", phd: "PhD students",
     masters: "Master’s students", undergraduates: "Undergraduate students",
@@ -63,9 +63,9 @@ const translations = {
     alumniName: "姓名", alumniStage: "在组阶段", alumniYears: "在组时间", alumniAffiliation: "现单位",
     alumniStages: { phd: "博士", masters: "硕士", undergraduates: "本科" },
     publications: "发表文章", contact: "联系我们",
-    resources: "科研资源", resourcesIntro: "面向深时地球科学研究的计算工具与数据资源。",
-    resourceTools: "计算工具", resourceDatabases: "研究数据库", resourcePreview: "展示示例",
-    resourceNews: "查看相关动态", resourcePaper: "阅读相关论文", resourceData: "查看数据和代码", resourceWebsite: "访问数据库",
+    resources: "科研资源", resourcesIntro: "面向深时地球科学研究的软件、数据集和知识库。",
+    resourceData: "查看数据和代码", resourceWebsite: "访问数据库", resourceRepository: "查看 GitHub 仓库",
+    resourcePrivateRepository: "访问需要 GitHub 仓库权限。",
     meetTeam: "认识团队成员",
     leader: "课题组负责人", collaborators: "合作研究人员", phd: "博士生", masters: "硕士生",
     undergraduates: "本科生",
@@ -544,17 +544,16 @@ function renderPublications(copy) {
 }
 
 function renderResources(copy) {
-  const lists = { tools: get("resource-tools"), databases: get("resource-databases") };
-  for (const list of Object.values(lists)) list.replaceChildren();
-  for (const item of labContent.resources) {
+  const cards = labContent.resources.map((item) => {
     const card = element("li", "resource-card");
     const imageAlt = localized(item.imageAlt);
     const visual = item.imageDetail
       ? linkedFigureImage(item.image, "resource-image", "", imageAlt, copy.openFullImage)
       : imageSlot(item.image, "resource-image", "", imageAlt);
+    const media = element("div", "resource-media");
+    media.append(visual);
     const body = element("div", "resource-body");
-    if (item.preview) body.append(element("p", "resource-status", copy.resourcePreview));
-    body.append(element("h4", "", localized(item.title)),
+    body.append(element("h3", "", localized(item.title)),
       element("p", "resource-description", localized(item.description)));
     const link = element("a", "resource-link", copy[item.linkLabel]);
     link.href = item.url;
@@ -562,9 +561,11 @@ function renderResources(copy) {
     icon.setAttribute("aria-hidden", "true");
     link.append(icon);
     body.append(link);
-    card.append(visual, body);
-    lists[item.category].append(card);
-  }
+    if (item.accessNote) body.append(element("p", "resource-access-note", copy[item.accessNote]));
+    card.append(body, media);
+    return card;
+  });
+  get("resource-list").replaceChildren(...cards);
 }
 
 function renderContact(copy) {
