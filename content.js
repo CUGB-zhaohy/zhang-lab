@@ -435,7 +435,46 @@ const labContent = {
       "members": []
     }
   ],
-  "alumni": [],
+  "alumni": [
+    {
+      "name": {"en": "Zijie Ning", "zh": "宁子杰"},
+      "stage": "phd",
+      "years": "2013–2019",
+      "supervisors": {"en": "Chengshan Wang, Laiming Zhang", "zh": "王成善、张来明"},
+      "affiliation": {"en": "Guangzhou Marine Geological Survey", "zh": "广州海洋地质调查局"}
+    },
+    {
+      "name": {"en": "Yixiong Wen", "zh": "文一雄"},
+      "stage": ["postdoc", "phd"],
+      "years": "2014–2021",
+      "supervisors": {"en": "Chengshan Wang, Laiming Zhang", "zh": "王成善、张来明"},
+      "affiliation": {"en": "Sun Yat-sen University", "zh": "中山大学"}
+    },
+    {
+      "name": {"en": "Tianjie Jin", "zh": "金天杰"},
+      "stage": "phd",
+      "years": "2018–2024",
+      "supervisors": {"en": "Chengshan Wang, Laiming Zhang", "zh": "王成善、张来明"},
+      "affiliation": {"en": "PetroChina Hangzhou Research Institute of Geology", "zh": "中国石油杭州地质研究院"}
+    },
+    {
+      "name": {"en": "Xiaomei Zhao", "zh": "赵晓梅"},
+      "stage": "masters",
+      "years": "2021–2024",
+      "supervisors": {"en": "Laiming Zhang", "zh": "张来明"},
+      "affiliation": {
+        "en": "129 Prospecting Team, China National Administration of Coal Geology",
+        "zh": "中国煤炭地质总局一二九勘探队"
+      }
+    },
+    {
+      "name": {"en": "Peng Chen", "zh": "陈鹏"},
+      "stage": "masters",
+      "years": "2023–2025",
+      "supervisors": {"en": "Laiming Zhang", "zh": "张来明"},
+      "affiliation": {"en": "Shanghai Jiao Tong University", "zh": "上海交通大学"}
+    }
+  ],
   "life": [
     {
       "title": {

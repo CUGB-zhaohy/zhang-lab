@@ -18,9 +18,10 @@ const translations = {
     openPhoto: "View full photo",
     newsPhotos: "News photos", showNewsPhoto: (number) => "Show photo " + number,
     newsPhotoCount: (number, total) => "Photo " + number + " of " + total,
-    alumni: "Alumni",
+    alumni: "Lab Alumni",
     alumniName: "Name", alumniStage: "Stage in the lab", alumniYears: "Years in the lab", alumniAffiliation: "Current affiliation",
-    alumniStages: { phd: "PhD", masters: "Master’s", undergraduates: "Undergraduate" },
+    alumniSupervisors: "Supervisors", alumniStageSeparator: ", ",
+    alumniStages: { phd: "PhD", masters: "Master’s", undergraduates: "Undergraduate", postdoc: "Postdoctoral researcher" },
     publications: "Publications", contact: "Contact",
     resources: "Resources", resourcesIntro: "Software, datasets and knowledge bases for deep-time geoscience.",
     resourceWebsite: "Visit database", resourceRepository: "View on GitHub",
@@ -61,7 +62,8 @@ const translations = {
     newsPhotoCount: (number, total) => "第 " + number + " 张，共 " + total + " 张",
     alumni: "毕业成员",
     alumniName: "姓名", alumniStage: "在组阶段", alumniYears: "在组时间", alumniAffiliation: "现单位",
-    alumniStages: { phd: "博士", masters: "硕士", undergraduates: "本科" },
+    alumniSupervisors: "导师", alumniStageSeparator: "、",
+    alumniStages: { phd: "博士", masters: "硕士", undergraduates: "本科", postdoc: "博士后" },
     publications: "发表文章", contact: "联系我们",
     resources: "科研资源", resourcesIntro: "面向深时地球科学研究的软件、数据集和知识库。",
     resourceWebsite: "访问数据库", resourceRepository: "查看 GitHub 仓库",
@@ -183,9 +185,11 @@ function renderAlumni(copy) {
     const name = element("th", "", localized(member.name));
     name.scope = "row";
     row.append(name);
+    const stages = [member.stage].flat().map((stage) => copy.alumniStages[stage]);
     for (const [label, value] of [
-      [copy.alumniStage, copy.alumniStages[member.stage]],
+      [copy.alumniStage, stages.join(copy.alumniStageSeparator)],
       [copy.alumniYears, member.years],
+      [copy.alumniSupervisors, localized(member.supervisors)],
       [copy.alumniAffiliation, localized(member.affiliation)]
     ]) {
       const cell = element("td", "");

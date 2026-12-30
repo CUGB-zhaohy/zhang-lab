@@ -176,7 +176,21 @@ figcaption { font-size: .93rem; margin-top: 1rem; }
 .profile-links { display: flex; gap: 1rem 1.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
 .profile-link, .feature-heading a { color: var(--accent); font-weight: 500; transition: text-underline-offset .25s; }
 .profile-link:hover, .feature-heading a:hover { text-underline-offset: .45em; }
-.alumni-table { text-align: left; border-spacing: 1rem; }
+.alumni-table {
+  width: 100%;
+  margin-top: 1.55rem;
+  text-align: left;
+  border-collapse: collapse;
+}
+.alumni-table th, .alumni-table td {
+  border-bottom: 1px solid var(--line);
+  padding: .9rem 1.15rem .9rem 0;
+  vertical-align: top;
+}
+.alumni-table thead { color: var(--muted); font-size: .88rem; }
+.alumni-table tbody th { font-weight: 600; }
+.alumni-table tbody td { color: var(--muted); }
+.alumni-table tbody td:nth-child(3) { white-space: nowrap; }
 .alumni-label { display: none; }
 .feature-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; }
 .carousel-stage { position: relative; margin-top: 2rem; touch-action: pan-y pinch-zoom; }
@@ -416,9 +430,13 @@ body:has(.site-dialog[open]) { overflow: hidden; }
   .stats-list { gap: 2rem 1rem; }
   .stats-list dt { font-size: .94rem; }
   .paper-visual { height: 16rem; }
-  .alumni-table thead { display: none; }
-  .alumni-table td, .alumni-table th { display: block; }
-  .alumni-label { display: inline-block; margin-right: .5rem; }
+  .alumni-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .alumni-table, .alumni-table tbody, .alumni-table tbody tr, .alumni-table tbody th { display: block; }
+  .alumni-table tbody tr { border-top: 1px solid var(--line); padding-block: 1rem; }
+  .alumni-table tbody th, .alumni-table tbody td { padding: .22rem 0; border-bottom: 0; }
+  .alumni-table tbody th { margin-bottom: .45rem; }
+  .alumni-table tbody td { display: grid; grid-template-columns: minmax(6rem, 36%) minmax(0, 1fr); gap: .65rem; }
+  .alumni-label { display: block; font-weight: 500; color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after, *::backdrop { transition: none !important; animation: none !important; }
