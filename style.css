@@ -189,6 +189,13 @@ figcaption { font-size: .93rem; margin-top: 1rem; }
 }
 .alumni-table thead { color: var(--muted); font-size: .88rem; }
 .alumni-table tbody th { font-weight: 600; }
+.alumni-profile-link { display: inline-flex; align-items: baseline; gap: .35em; color: var(--accent); text-decoration: none; }
+.alumni-profile-link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+.alumni-profile-arrow { font-size: .8em; }
+@media (prefers-reduced-motion: no-preference) {
+  .alumni-profile-arrow { transition: transform .22s ease; }
+  .alumni-profile-link:is(:hover, :focus-visible) .alumni-profile-arrow { transform: translate(2px, -2px); }
+}
 .alumni-table tbody td { color: var(--muted); }
 .alumni-table tbody td:nth-child(3) { white-space: nowrap; }
 .alumni-label { display: none; }

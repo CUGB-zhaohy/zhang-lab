@@ -182,8 +182,19 @@ function renderAlumni(copy) {
   get("alumni").hidden = labContent.alumni.length === 0;
   get("alumni-list").replaceChildren(...labContent.alumni.map((member) => {
     const row = element("tr");
-    const name = element("th", "", localized(member.name));
+    const displayName = localized(member.name);
+    const name = element("th", "");
     name.scope = "row";
+    if (member.profileUrl) {
+      const link = element("a", "alumni-profile-link", displayName);
+      link.href = member.profileUrl;
+      const arrow = element("span", "alumni-profile-arrow", "↗");
+      arrow.setAttribute("aria-hidden", "true");
+      link.append(arrow);
+      name.append(link);
+    } else {
+      name.textContent = displayName;
+    }
     row.append(name);
     const stages = [member.stage].flat().map((stage) => copy.alumniStages[stage]);
     for (const [label, value] of [

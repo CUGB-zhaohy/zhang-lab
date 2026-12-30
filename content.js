@@ -445,6 +445,7 @@ const labContent = {
     },
     {
       "name": {"en": "Yixiong Wen", "zh": "文一雄"},
+      "profileUrl": "https://gs.sysu.edu.cn/en/teacher/1727",
       "stage": ["postdoc", "phd"],
       "years": "2014–2021",
       "supervisors": {"en": "Chengshan Wang, Laiming Zhang", "zh": "王成善、张来明"},
